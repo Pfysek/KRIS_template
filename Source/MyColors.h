@@ -4,9 +4,6 @@
 
 namespace myColours
 {
-    inline juce::Colour pink = juce::Colour(0xffe790a6);
-    inline juce::Colour almostBlack = juce::Colour(0xff0f0f0f);
-
-
-
+    inline juce::Colour accent = juce::Colours::white;
+    inline juce::Colour background = juce::Colours::black;
 }

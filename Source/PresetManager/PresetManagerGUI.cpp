@@ -12,7 +12,7 @@ PresetManagerGUI::PresetManagerGUI(PresetManager& manager)
     presetList.setColour(juce::ListBox::backgroundColourId,juce::Colours::transparentBlack);
 
     auto& scrollbar = presetList.getVerticalScrollBar();
-    scrollbar.setColour(juce::ScrollBar::thumbColourId, myColours::pink);
+    scrollbar.setColour(juce::ScrollBar::thumbColourId, myColours::accent);
 
     saveButton.setColour(juce::TextButton::buttonColourId, juce::Colours::black.withAlpha(0.1f));
     deleteButton.setColour(juce::TextButton::buttonColourId, juce::Colours::black.withAlpha(0.1f));

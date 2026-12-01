@@ -38,7 +38,7 @@ class CustomLNF : public juce::LookAndFeel_V4 {
 
   juce::Font getTextButtonFont(juce::TextButton&, int buttonHeight) override
   {
-    return juce::Font(getBasicFont())
+    return juce::FontOptions(getBasicFont())
         .withHeight(static_cast<float>(buttonHeight) * 0.45f);
   }
   juce::Label *createSliderTextBox(juce::Slider &slider) override;

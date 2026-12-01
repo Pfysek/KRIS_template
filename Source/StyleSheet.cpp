@@ -1,8 +1,10 @@
 #include "StyleSheet.h"
 
-void CustomLNF::drawRotarySlider(juce::Graphics &g, int x, int y, int width,
-                                 int height, float sliderPosProportional,
-                                 float rotaryStartAngle, float rotaryEndAngle,
+void CustomLNF::drawRotarySlider(juce::Graphics &g, const int x, const int y,
+                                 const int width,
+                                 const int height,
+                                 const float sliderPosProportional,
+                                 const float rotaryStartAngle, float rotaryEndAngle,
                                  juce::Slider &slider) {
 
   auto XY = static_cast<float>(slider.getX() + slider.getY());
@@ -79,12 +81,13 @@ void CustomLNF::drawRotarySlider(juce::Graphics &g, int x, int y, int width,
 }
 
 void CustomLNF::drawLinearSlider(juce::Graphics &g, int x, int y, int width,
-                                 int height, float sliderPosProportional,
+                                 const int height, float sliderPosProportional,
                                  float minSliderPos, float maxSliderPos,
                                  juce::Slider::SliderStyle,
                                  juce::Slider &slider) {
-  g.setColour(myColours::pink);
-  g.setFont(juce::Font(getBasicFont()).withHeight(18.0f));
+  juce::ignoreUnused(sliderPosProportional, minSliderPos, maxSliderPos);
+  g.setColour(myColours::accent);
+  g.setFont(juce::FontOptions(getBasicFont()).withHeight(18.0f));
   g.drawText(slider.getTextFromValue(slider.getValue()), x, y, width, height,
              juce::Justification::centred);
 }
@@ -120,12 +123,12 @@ void CustomLNF::drawButtonText(juce::Graphics &g, juce::TextButton &button,
   auto bounds = button.getLocalBounds().toFloat();
 
   if (button.getToggleState()) {
-    g.setColour(myColours::pink);
+    g.setColour(myColours::accent);
   } else {
-    g.setColour(myColours::pink);
+    g.setColour(myColours::background);
   }
 
-  g.setFont(juce::Font(getBasicFont()).withHeight(24.0f));
+  g.setFont(juce::FontOptions(getBasicFont()).withHeight(24.0f));
   g.drawText(button.getButtonText(), bounds, juce::Justification::centred);
 }
 //
@@ -141,13 +144,13 @@ juce::Label *CustomLNF::createSliderTextBox(juce::Slider &slider) {
 
   juce::Label *label = juce::LookAndFeel_V4::createSliderTextBox(slider);
 
-  label->setFont(juce::Font(getBasicFont()).withHeight(17.0f));
+  label->setFont(juce::FontOptions(getBasicFont()).withHeight(17.0f));
 
   label->setColour(juce::Label::backgroundColourId,
                    juce::Colours::transparentBlack);
   label->setColour(juce::Label::outlineColourId,
                    juce::Colours::transparentBlack);
-  label->setColour(juce::Label::textColourId, myColours::almostBlack);
+  label->setColour(juce::Label::textColourId, myColours::background);
   label->setJustificationType(juce::Justification::centred);
 
   return label;
@@ -160,7 +163,7 @@ void CustomLNF::drawLabel (juce::Graphics& g, juce::Label& label)
   if (! label.isBeingEdited())
   {
     // Set the opacity based on whether the label is enabled or disabled
-    auto alpha = label.isEnabled() ? 1.0f : 0.5f;
+    const auto alpha = label.isEnabled() ? 1.0f : 0.5f;
     g.setColour (label.findColour (juce::Label::textColourId).withMultipliedAlpha (alpha));
     g.setFont (getLabelFont (label));
 
@@ -170,7 +173,8 @@ void CustomLNF::drawLabel (juce::Graphics& g, juce::Label& label)
     g.drawFittedText (label.getText(),
                       textArea,
                       label.getJustificationType(),
-                      juce::jmax (1, (int) (textArea.getHeight() / getLabelFont(label).getHeight())),
+                      juce::jmax (1, static_cast<int>(static_cast<float>(textArea.getHeight()) /
+                                    getLabelFont(label).getHeight())),
                       label.getMinimumHorizontalScale());
   }
 }

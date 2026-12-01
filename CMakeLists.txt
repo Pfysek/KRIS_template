@@ -49,13 +49,15 @@ set(SourceFiles
 # ==============================================================================
 # BINARY DATA (Assets)
 # ==============================================================================
+
+file(GLOB_RECURSE INTER CONFIGURE_DEPENDS "Source/assets/inter/*")
+
 juce_add_binary_data(BinaryData
         SOURCES
-        Source/assets/background.png
+        ${INTER}
         Source/assets/dial.png
-        Source/assets/interLight.ttf
-        Source/assets/interBold.ttf
         Source/assets/knobBg.png
+        Source/assets/background.png
 )
 
 # ==============================================================================

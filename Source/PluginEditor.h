@@ -16,12 +16,12 @@ public:
   void resized() override;
 
   static juce::Font getBoldFont() {
-    auto typeface = juce::Typeface::createSystemTypefaceFor(
+    const auto typeface = juce::Typeface::createSystemTypefaceFor(
         BinaryData::interBold_ttf, BinaryData::interBold_ttfSize);
     if (typeface != nullptr) {
-      return juce::Font(typeface);
+      return juce::FontOptions(typeface);
     }
-    return juce::Font(juce::Font::getDefaultSansSerifFontName(), 14.0f,
+    return juce::FontOptions(juce::Font::getDefaultSansSerifFontName(), 14.0f,
                       juce::Font::bold);
   }
 
@@ -30,9 +30,9 @@ public:
     auto typeface = juce::Typeface::createSystemTypefaceFor(
         BinaryData::interLight_ttf, BinaryData::interLight_ttfSize);
     if (typeface != nullptr) {
-      return juce::Font(typeface);
+      return juce::FontOptions(typeface);
     }
-    return juce::Font(juce::Font::getDefaultSansSerifFontName(), 14.0f,
+    return juce::FontOptions(juce::Font::getDefaultSansSerifFontName(), 14.0f,
                       juce::Font::bold);
   }
 

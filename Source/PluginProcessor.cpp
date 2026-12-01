@@ -117,6 +117,7 @@ bool AudioPluginAudioProcessor::isBusesLayoutSupported(
 void AudioPluginAudioProcessor::processBlock(juce::AudioBuffer<float> &buffer,
                                              juce::MidiBuffer &midiMessages) {
   juce::ignoreUnused(midiMessages);
+  juce::ignoreUnused(&buffer);
   juce::ScopedNoDenormals noDenormals;
 
   // Pass-through
@@ -168,7 +169,7 @@ void AudioPluginAudioProcessor::setStateInformation(const void *data,
 }
 
 //==============================================================================
-// This creates new instances of the plugin..
+// This creates new instances of the plugin.
 juce::AudioProcessor *JUCE_CALLTYPE createPluginFilter() {
   return new AudioPluginAudioProcessor();
 }
