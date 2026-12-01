@@ -1,5 +1,6 @@
 # JUCE Audio Plugin Template
 
+This is a version 1.1 of my template !!! KEEP IN MIND EVERYTHING MIND NOT BE PERFECT YET !!!
 This repository is a reusable boilerplate for C++ / JUCE audio plugins. It provides a pre-configured architecture including a preset manager, basic GUI structure with guidelines, and integrated unit testing/benchmarking infrastructure.
 
 ## Folder Structure
